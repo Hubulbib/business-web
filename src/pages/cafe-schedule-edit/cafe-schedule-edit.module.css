@@ -1,0 +1,29 @@
+.cafeSchedulePage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cafeSchedulePage > h2 {
+}
+
+.cafeSchedulePage > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cafeSchedulePage > div > input[type="checkbox"] {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  margin: 0;
+  accent-color: rgb(var(--accent-color));
+}
+
+.cafeSchedulePage > ul {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

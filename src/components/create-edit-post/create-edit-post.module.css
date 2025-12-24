@@ -1,0 +1,13 @@
+.createEditPost {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.createEditPost > h2 {
+  margin-bottom: 10px;
+}
+.createEditPost > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

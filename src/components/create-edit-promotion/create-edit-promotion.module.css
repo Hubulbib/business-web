@@ -1,0 +1,13 @@
+.createEditPromotion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.createEditPromotion > h2 {
+  margin-bottom: 10px;
+}
+.createEditPromotion > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
