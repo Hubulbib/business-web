@@ -43,17 +43,17 @@ export const CreateEditPost = observer(
       }
     }, [post]);
 
-    const onClickMainButton = () => {
+    const onClickMainButton = async () => {
       if (activeCafe) {
         if (type === "create") {
-          createPost(
+          await createPost(
             activeCafe.id,
             { title, text: description },
             media ? [media] : []
           );
         } else {
           if (postId)
-            editPost(
+            await editPost(
               activeCafe.id,
               postId,
               { title, text: description },

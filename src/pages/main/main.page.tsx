@@ -54,7 +54,7 @@ export const MainPage = observer(() => {
                 <img src={cafe?.avatar} />
                 <div className={styles.titleInfo}>
                   <h1>{cafe?.name}</h1>
-                  <span>⭐ {cafe?.score}</span>
+                  <span>⭐ {cafe?.score?.toFixed(2)}</span>
                 </div>
                 {cafeOwnerList.length > 1 ? (
                   <DropdownMenu

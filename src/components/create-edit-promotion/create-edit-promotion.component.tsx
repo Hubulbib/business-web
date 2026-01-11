@@ -35,10 +35,10 @@ export const CreateEditPromotion = observer(
     const [media, setMedia] = useState<File | null>(null);
     const [mediaUrl, setMediaUrl] = useState<string>("");
 
-    const onClickMainButton = () => {
+    const onClickMainButton = async () => {
       if (activeCafe) {
         if (type === "create") {
-          createPromotion(
+          await createPromotion(
             activeCafe.id,
             {
               title,
@@ -51,7 +51,7 @@ export const CreateEditPromotion = observer(
           );
         } else {
           if (promotionId)
-            editPromotion(
+            await editPromotion(
               activeCafe.id,
               promotionId,
               {
