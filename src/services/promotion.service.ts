@@ -1,6 +1,9 @@
 import type { Promotion } from "../entities/types";
 import $api from "../http/http";
 
+/**
+ * Сервис API для управления акциями в бизнес-кабинете.
+ */
 export class PromotionService {
   static async getPromotionList(cafeId: number) {
     return await $api.get(`/cafe/${cafeId}/promotions`);
@@ -14,6 +17,7 @@ export class PromotionService {
     > & { dateStart?: Date },
     files: File[]
   ) {
+    // Подготовка multipart/form-data для совместной передачи полей и файлов.
     const formData = new FormData();
     for (const key of Object.keys(body) as Array<keyof typeof body>) {
       const value = body[key];
@@ -40,6 +44,7 @@ export class PromotionService {
     > & { dateStart?: Date },
     files: File[]
   ) {
+    // Повторно используем схему упаковки данных в FormData.
     const formData = new FormData();
     for (const key of Object.keys(body) as Array<keyof typeof body>) {
       const value = body[key];

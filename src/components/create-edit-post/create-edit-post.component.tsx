@@ -7,6 +7,12 @@ import { Context } from "../../context";
 import { MediaInput } from "../media-input/media-input.component";
 import { TextareaLabel } from "../textarea-label/textarea-label.component";
 
+/**
+ * Универсальный компонент формы создания/редактирования поста заведения.
+ *
+ * В режиме "edit" предварительно запрашивает пост, заполняет форму и позволяет
+ * сохранить изменения. В режиме "create" отправляет новый пост.
+ */
 export const CreateEditPost = observer(
   ({
     type,
@@ -27,6 +33,7 @@ export const CreateEditPost = observer(
     const [media, setMedia] = useState<File | null>(null);
     const [mediaUrl, setMediaUrl] = useState<string>("");
 
+    // При редактировании загружаем исходные данные поста по id.
     useEffect(() => {
       if (activeCafe && postId) {
         if (type === "edit") {
@@ -35,6 +42,7 @@ export const CreateEditPost = observer(
       }
     }, [activeCafe, postId]);
 
+    // После загрузки поста синхронизируем локальное состояние формы.
     useEffect(() => {
       if (type === "edit" && post) {
         setTitle(post.title);
@@ -43,6 +51,11 @@ export const CreateEditPost = observer(
       }
     }, [post]);
 
+    /**
+     * Выполняет сохранение формы:
+     * - создание нового поста;
+     * - либо обновление существующего.
+     */
     const onClickMainButton = async () => {
       if (activeCafe) {
         if (type === "create") {
@@ -88,6 +101,7 @@ export const CreateEditPost = observer(
           text="Сохранить"
           onClick={onClickMainButton}
           disabled={
+            // Кнопка активна только при заполненных title/description и валидной конфигурации медиа.
             !!!(
               title &&
               description &&

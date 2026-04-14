@@ -2,6 +2,10 @@ import { makeAutoObservable } from "mobx";
 import type { Post } from "../entities/types";
 import { PostService } from "../services/post.service";
 
+/**
+ * MobX-хранилище публикаций бизнес-кабинета.
+ * Управляет списком постов, выбранным постом и состоянием загрузки.
+ */
 export class PostStore {
   constructor() {
     makeAutoObservable(this, {}, { deep: true });
@@ -23,6 +27,7 @@ export class PostStore {
     this.isPostLoading = loading;
   };
 
+  /** Загружает список постов выбранного заведения. */
   getPostList = async (cafeId: number) => {
     this.setIsPostLoading(true);
     try {
@@ -35,6 +40,7 @@ export class PostStore {
     }
   };
 
+  /** Загружает один пост для экрана просмотра/редактирования. */
   getPost = async (cafeId: number, postId: number) => {
     this.setIsPostLoading(true);
     try {
@@ -47,6 +53,7 @@ export class PostStore {
     }
   };
 
+  /** Создает пост и добавляет его в начало локального списка. */
   createPost = async (
     cafeId: number,
     body: Omit<Post, "id" | "createdAt" | "updatedAt" | "cafeId" | "media">,
@@ -64,6 +71,7 @@ export class PostStore {
     }
   };
 
+  /** Обновляет существующий пост и синхронизирует его со store. */
   editPost = async (
     cafeId: number,
     postId: number,
@@ -82,6 +90,7 @@ export class PostStore {
     }
   };
 
+  /** Удаляет пост и очищает его из текущего списка postList. */
   deletePost = async (cafeId: number, postId: number) => {
     this.setIsPostLoading(true);
     try {

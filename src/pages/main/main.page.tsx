@@ -13,6 +13,12 @@ import { observer } from "mobx-react-lite";
 import { Context } from "../../context";
 import { Skeleton } from "../../components/skeleton/skeleton.component";
 
+/**
+ * Главная страница бизнес-кабинета.
+ *
+ * Отображает сводную информацию по выбранному заведению и предоставляет
+ * переходы к разделам редактирования.
+ */
 export const MainPage = observer(() => {
   const navigate = useNavigate();
   const {
@@ -31,6 +37,7 @@ export const MainPage = observer(() => {
   const [isBottomSheet, setIsBottomSheet] = useState<boolean>(false);
 
   useEffect(() => {
+    // При выборе активного кафе обновляем карточку, статистику и доступные кафе владельца.
     if (activeCafe) {
       getCafe(activeCafe.id);
       getCafeStats(activeCafe.id);

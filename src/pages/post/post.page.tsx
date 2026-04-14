@@ -13,6 +13,11 @@ import { Modal } from "../../components/modal/modal.component";
 import { DeleteModal } from "../../components/delete-modal/delete-modal.component";
 import { CreateReport } from "../../components/create-report/create-report.component";
 
+/**
+ * Страница просмотра публикации в бизнес-кабинете.
+ *
+ * Поддерживает сценарии редактирования, удаления и отправки жалобы.
+ */
 export const PostPage = observer(() => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -35,10 +40,12 @@ export const PostPage = observer(() => {
   }
 
   useEffect(() => {
+    // Загружаем пост при изменении id в URL.
     if (activeCafe && +id) getPost(activeCafe?.id, +id);
   }, [id]);
 
   useEffect(() => {
+    // Синхронизация локального UI-состояния после получения данных поста.
     if (post) {
       setTitle(post.title);
       setText(post.text);

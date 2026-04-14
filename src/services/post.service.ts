@@ -1,6 +1,10 @@
 import type { Post } from "../entities/types";
 import $api from "../http/http";
 
+/**
+ * Сервис работы с API публикаций бизнес-кабинета.
+ * Поддерживает CRUD-операции и multipart-загрузку медиа.
+ */
 export class PostService {
   static async getPostList(cafeId: number) {
     return await $api.get(`/cafe/${cafeId}/posts`);
@@ -11,6 +15,7 @@ export class PostService {
     body: Omit<Post, "id" | "createdAt" | "updatedAt" | "cafeId" | "media">,
     files: File[]
   ) {
+    // multipart/form-data используется для отправки текста и файлов одним запросом.
     const formData = new FormData();
     for (const key of Object.keys(body) as Array<keyof typeof body>) {
       const value = body[key];
@@ -34,6 +39,7 @@ export class PostService {
     body: Omit<Post, "id" | "createdAt" | "updatedAt" | "cafeId" | "media">,
     files: File[]
   ) {
+    // Для редактирования применяется та же схема формирования FormData.
     const formData = new FormData();
     for (const key of Object.keys(body) as Array<keyof typeof body>) {
       const value = body[key];

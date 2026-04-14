@@ -13,6 +13,11 @@ import { Modal } from "../../components/modal/modal.component";
 import { DeleteModal } from "../../components/delete-modal/delete-modal.component";
 import { CreateReport } from "../../components/create-report/create-report.component";
 
+/**
+ * Страница просмотра акции в бизнес-кабинете.
+ *
+ * Содержит сценарии редактирования, удаления и отправки жалобы.
+ */
 export const PromotionPage = observer(() => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -39,12 +44,14 @@ export const PromotionPage = observer(() => {
   const [modal, setModal] = useState<any | null>(null);
 
   useEffect(() => {
+    // При наличии активного кафе и id акции загружаем актуальные данные.
     if (activeCafe && id) {
       getPromotion(activeCafe.id, +id);
     }
   }, [activeCafe, id]);
 
   useEffect(() => {
+    // После загрузки акции разворачиваем данные в локальные поля формы/экрана.
     if (promotion) {
       setTitle(promotion.title);
       setDescription(promotion.description);

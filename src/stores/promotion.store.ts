@@ -2,6 +2,9 @@ import { makeAutoObservable } from "mobx";
 import type { Promotion } from "../entities/types";
 import { PromotionService } from "../services/promotion.service";
 
+/**
+ * MobX-хранилище акций бизнес-кабинета.
+ */
 export class PromotionStore {
   promotionList: Promotion[] = [];
   promotion: Promotion | null = null;
@@ -23,6 +26,7 @@ export class PromotionStore {
     this.isPromotionLoading = loading;
   };
 
+  /** Загружает список акций выбранного заведения. */
   getPromotionList = async (cafeId: number) => {
     this.setIsPromotionLoading(true);
     try {
@@ -36,6 +40,7 @@ export class PromotionStore {
     }
   };
 
+  /** Загружает одну акцию для экрана просмотра/редактирования. */
   getPromotion = async (cafeId: number, promotionId: number) => {
     this.setIsPromotionLoading(true);
     try {
@@ -50,6 +55,7 @@ export class PromotionStore {
     }
   };
 
+  /** Создает акцию и добавляет ее в локальный список. */
   createPromotion = async (
     cafeId: number,
     body: Omit<
@@ -71,6 +77,7 @@ export class PromotionStore {
     }
   };
 
+  /** Обновляет существующую акцию и синхронизирует объект promotion. */
   editPromotion = async (
     cafeId: number,
     promotionId: number,
@@ -93,6 +100,7 @@ export class PromotionStore {
     }
   };
 
+  /** Удаляет акцию и исключает ее из promotionList. */
   deletePromotion = async (cafeId: number, promotionId: number) => {
     this.setIsPromotionLoading(true);
     try {

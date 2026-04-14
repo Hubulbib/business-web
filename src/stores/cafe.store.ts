@@ -22,6 +22,10 @@ interface ISetActiveCafe {
   setActiveCafe(cafeId: number): Promise<void>;
 }
 
+/**
+ * Централизованное хранилище бизнес-данных по заведению:
+ * карточка кафе, статистика, расписание, соцсети и редакторы.
+ */
 export class CafeStore implements ISetActiveCafe {
   cafe: Cafe | null = null;
   cafeSchedule: CafeSchedule | null = null;
@@ -75,6 +79,10 @@ export class CafeStore implements ISetActiveCafe {
     cafe?.user?.tgId ===
       retrieveLaunchParams().tgWebAppData?.user?.id.toString();
 
+  /**
+   * Определяет активное кафе для текущей сессии.
+   * Приоритет выбора: переданный id -> cloudStorage -> первое кафе владельца.
+   */
   setActiveCafe = async (cafeId?: number) => {
     let cafe: Cafe | null = null;
 
@@ -151,6 +159,7 @@ export class CafeStore implements ISetActiveCafe {
     }
   };
 
+  /** Получает агрегированную статистику заведения для главного экрана. */
   getCafeStats = async (cafeId: number) => {
     this.setIsCafeLoading(true);
     try {
@@ -190,6 +199,7 @@ export class CafeStore implements ISetActiveCafe {
     }
   };
 
+  /** Загружает список редакторов, имеющих доступ к заведению. */
   getCafeEditorList = async (cafeId: number) => {
     this.setIsCafeLoading(true);
     try {
@@ -204,6 +214,7 @@ export class CafeStore implements ISetActiveCafe {
     }
   };
 
+  /** Обновляет карточку кафе и синхронизирует store с сервером. */
   editCafe = async (
     cafeId: number,
     editBody: Partial<
